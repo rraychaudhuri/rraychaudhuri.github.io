@@ -1,1 +1,393 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajat Raychaudhuri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcfcfa;
+      --fg: #16160f;
+      --muted: #6b6b63;
+      --accent: #16160f;
+      --card: #ffffff;
+      --border: #e7e7e1;
+      --nav-h: 64px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Top nav slider ---------- */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 60px);
+      background: rgba(252, 252, 250, 0.8);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav__brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav__avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    .nav__links {
+      position: relative;
+      display: flex;
+      gap: 4px;
+      background: #f1f1ec;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .nav__links a {
+      position: relative;
+      z-index: 2;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 999px;
+      transition: color 0.25s ease;
+    }
+
+    .nav__links a.active { color: #fff; }
+
+    /* sliding pill that moves under the active link */
+    .nav__pill {
+      position: absolute;
+      top: 4px;
+      height: calc(100% - 8px);
+      background: var(--accent);
+      border-radius: 999px;
+      z-index: 1;
+      transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                  width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(var(--nav-h) + 40px) clamp(20px, 8vw, 140px) 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .lead {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--muted);
+      max-width: 620px;
+      font-weight: 300;
+    }
+
+    .home-accent { color: var(--fg); font-weight: 500; }
+
+    /* Interests grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .card .emoji { font-size: 1.6rem; }
+    .card h3 { font-size: 1.05rem; font-weight: 600; margin: 12px 0 6px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Projects list */
+    .projects { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+
+    .project {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      text-decoration: none;
+      color: var(--fg);
+      padding: 24px 6px;
+      border-top: 1px solid var(--border);
+      transition: padding-left 0.25s ease;
+    }
+    .project:last-child { border-bottom: 1px solid var(--border); }
+    .project:hover { padding-left: 16px; }
+
+    .project__title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+    .project__desc { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
+    .project__arrow { font-size: 1.2rem; color: var(--muted); transition: transform 0.25s ease; }
+    .project:hover .project__arrow { transform: translateX(6px); color: var(--fg); }
+
+    /* Contact */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+    .contact-links a {
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .contact-links a:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .nav { padding: 0 16px; }
+      .nav__links a { padding: 7px 11px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top sliding navigation -->
+  <nav class="nav">
+    <a href="#home" class="nav__brand" aria-label="Home">
+      <img src="assets/profile.jpg" alt="Rajat Raychaudhuri" class="nav__avatar" />
+    </a>
+    <div class="nav__links" id="navLinks">
+      <span class="nav__pill" id="navPill"></span>
+      <a href="#home" class="active">Home</a>
+      <a href="#interests">Interests</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <section id="home">
+    <p class="eyebrow">Hi, I'm</p>
+    <h1>Rajat<br />Raychaudhuri.</h1>
+    <p class="lead">
+      I <span class="home-accent">build software</span> and like making things that are
+      simple, useful, and a little delightful. Welcome to my corner of the web.
+    </p>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests">
+    <p class="eyebrow">What I care about</p>
+    <h2>Interests</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="emoji">💻</div>
+        <h3>Engineering</h3>
+        <p>Designing clean systems and writing code that's a pleasure to maintain.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🎨</div>
+        <h3>Design</h3>
+        <p>Thoughtful interfaces where form and function meet.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📚</div>
+        <h3>Learning</h3>
+        <p>Always reading, tinkering, and picking up new ideas.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🌍</div>
+        <h3>Exploring</h3>
+        <p>Travel, the outdoors, and finding new perspectives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <p class="eyebrow">Selected work</p>
+    <h2>Projects</h2>
+    <div class="projects">
+      <a class="project" href="#">
+        <span>
+          <div class="project__title">Project One</div>
+          <div class="project__desc">A short description of what this project does.</div>
+        </span>
+        <span class="project__arrow">↗</span>
+      </a>
+      <a class="project" href="#">
+        <span>
+          <div class="project__title">Project Two</div>
+          <div class="project__desc">A short description of what this project does.</div>
+        </span>
+        <span class="project__arrow">↗</span>
+      </a>
+      <a class="project" href="#">
+        <span>
+          <div class="project__title">Project Three</div>
+          <div class="project__desc">A short description of what this project does.</div>
+        </span>
+        <span class="project__arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <p class="eyebrow">Say hello</p>
+    <h2>Contact</h2>
+    <p class="lead">Have an idea, an opportunity, or just want to chat? Reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:rrc.999@gmail.com">Email</a>
+      <a href="https://github.com/rraychaudhuri" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Rajat Raychaudhuri</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const links = Array.from(document.querySelectorAll('.nav__links a'));
+    const pill = document.getElementById('navPill');
+    const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+
+    function movePill(link) {
+      pill.style.left = link.offsetLeft + 'px';
+      pill.style.width = link.offsetWidth + 'px';
+    }
+
+    function setActive(link) {
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      movePill(link);
+    }
+
+    // init pill on the active link
+    window.addEventListener('load', () => setActive(document.querySelector('.nav__links a.active')));
+    window.addEventListener('resize', () => {
+      const active = document.querySelector('.nav__links a.active');
+      if (active) movePill(active);
+    });
+
+    // click handling
+    links.forEach(link => link.addEventListener('click', () => setActive(link)));
+
+    // scroll spy
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          const link = links.find(l => l.getAttribute('href') === id);
+          if (link) setActive(link);
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+    sections.forEach(s => s && observer.observe(s));
+
+    // arrow-key navigation between sections
+    function currentIndex() {
+      const active = document.querySelector('.nav__links a.active');
+      return Math.max(0, links.indexOf(active));
+    }
+
+    function goTo(index) {
+      const clamped = Math.max(0, Math.min(links.length - 1, index));
+      const link = links[clamped];
+      const target = sections[clamped];
+      if (!link || !target) return;
+      setActive(link);
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      // ignore when typing in an input/textarea
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        goTo(currentIndex() + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        goTo(currentIndex() - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(links.length - 1);
+      }
+    });
+  </script>
+</body>
+</html>
